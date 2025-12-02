@@ -1,0 +1,37 @@
+﻿@model Seician_Cristina_lab5.Models.RiskPredictionViewModel
+
+@{
+    ViewData["Title"] = "Risk Prediction";
+}
+
+<h2>Risk Prediction</h2>
+
+<form asp-action="Index" asp-controller="RiskPrediction" method="post">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="InspectionType" class="form-label"></label>
+        <input asp-for="InspectionType" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ViolationDescription" class="form-label"></label>
+        <textarea asp-for="ViolationDescription" class="form-control" rows="4"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Predict</button>
+</form>
+
+@if (Model?.PredictedRisk != null)
+{
+    <div class="alert alert-info mt-3">
+        <strong>Predicted Risk:</strong> @Model.PredictedRisk
+    </div>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
